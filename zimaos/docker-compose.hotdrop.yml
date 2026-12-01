@@ -1,0 +1,44 @@
+name: stellar-vanguard-offline
+
+services:
+  stellar-vanguard:
+    container_name: stellar-vanguard
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "8090:80"
+    volumes:
+      - /DATA/AppData/stellar-vanguard/web:/usr/share/nginx/html:ro
+      - /DATA/AppData/stellar-vanguard/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    x-casaos:
+      ports:
+        - container: "80"
+          description:
+            fr_fr: "Port Web Stellar Vanguard (Hors-ligne LAN)"
+            en_us: "Stellar Vanguard Web Port (Offline LAN)"
+      volumes:
+        - container: /usr/share/nginx/html
+          description:
+            fr_fr: "Dossier contenant index.html et version.json (mise à jour par simple copier-coller)"
+            en_us: "Folder containing index.html and version.json (drop-in update)"
+
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: stellar-vanguard
+  author: Stellar Vanguard
+  category: Games
+  hostname: ""
+  index: /
+  port_map: "8090"
+  scheme: http
+  title:
+    fr_fr: Stellar Vanguard (Hors-ligne)
+    en_us: Stellar Vanguard (Offline)
+  tagline:
+    fr_fr: Mise à jour sans compilation via le dossier ZimaOS
+    en_us: Zero-build drop-in updates via ZimaOS folder
+  description:
+    fr_fr: Déposez simplement index.html et version.json dans /DATA/AppData/stellar-vanguard/web pour mettre à jour hors-ligne.
+    en_us: Drop index.html and version.json into /DATA/AppData/stellar-vanguard/web to update offline.

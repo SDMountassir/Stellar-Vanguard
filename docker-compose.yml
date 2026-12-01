@@ -1,0 +1,41 @@
+name: stellar-vanguard
+
+services:
+  stellar-vanguard:
+    container_name: stellar-vanguard
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: stellar-vanguard:local
+    restart: unless-stopped
+    ports:
+      - "8090:80"
+    x-casaos:
+      envs: []
+      ports:
+        - container: "80"
+          description:
+            fr_fr: "Interface Web Stellar Vanguard (Hors-ligne)"
+            en_us: "Stellar Vanguard Web UI (Offline)"
+
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: stellar-vanguard
+  author: Stellar Vanguard
+  category: Games
+  hostname: ""
+  icon: http://127.0.0.1:8090/pwa-192x192.png
+  index: /
+  port_map: "8090"
+  scheme: http
+  title:
+    fr_fr: Stellar Vanguard
+    en_us: Stellar Vanguard
+  tagline:
+    fr_fr: Simulateur spatial de carrière et colonie (100 % hors-ligne)
+    en_us: Deep-space career & colony simulator (100% offline)
+  description:
+    fr_fr: Jouez et mettez à jour Stellar Vanguard entièrement hors-ligne sur votre serveur ZimaOS.
+    en_us: Play and update Stellar Vanguard completely offline on your ZimaOS server.

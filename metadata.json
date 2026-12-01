@@ -1,0 +1,8 @@
+{
+  "name": "Remix Starfleet Chronicle",
+  "description": "A Star Trek-inspired deep-space career, starship building, farming colony, and orbital starbase life simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
